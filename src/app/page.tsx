@@ -1,103 +1,117 @@
-import Image from "next/image";
+// app/airbnb/page.tsx
+"use client";
 
-export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+import React from "react";
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+export const SITE_CONFIG = {
+  siteKey: "airbnb",
+  title: "Airbnb — Hassan",
+  variant: "media",
+  nav: ["Places to stay", "Experiences", "Online Experiences", "Host"],
+  heroTitle: "Belong anywhere",
+  heroSubtitle: "Find unique places to stay and experiences — curated by Hassan.",
+  heroImage: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1600&q=80"
+};
+
+const Header: React.FC<{ config: typeof SITE_CONFIG }> = ({ config }) => (
+  <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b">
+    <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+      <div className="flex items-center gap-3">
+        <div className="w-10 h-10 rounded-lg bg-gradient-to-tr from-rose-500 to-pink-400 text-white flex items-center justify-center font-bold">
+          {config.title.charAt(0)}
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+        <span className="font-semibold">{config.title.split("—")[0].trim()}</span>
+      </div>
+      <nav className="hidden md:flex gap-6 text-sm">
+        {config.nav.map((n) => (
+          <a key={n} href="#" className="hover:underline">{n}</a>
+        ))}
+      </nav>
+      <div className="hidden md:flex items-center gap-3">
+        <button className="px-4 py-2 rounded-full border text-sm">Log in</button>
+        <button className="px-4 py-2 rounded-full bg-rose-500 text-white text-sm">Sign up</button>
+      </div>
+      <div className="md:hidden">
+        <button className="px-3 py-2 border rounded-lg">Menu</button>
+      </div>
+    </div>
+  </header>
+);
+
+const SearchHero: React.FC<{ config: typeof SITE_CONFIG }> = ({ config }) => (
+  <section className="relative">
+    <div
+      className="h-[420px] md:h-[520px] w-full bg-cover bg-center flex items-center"
+      style={{ backgroundImage: `url(${config.heroImage})` }}
+    >
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 md:p-10 max-w-3xl">
+          <h1 className="text-3xl md:text-4xl font-bold">{config.heroTitle}</h1>
+          <p className="mt-2 text-slate-700">{config.heroSubtitle}</p>
+          <form className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input placeholder="Where are you going?" className="px-4 py-3 rounded-lg border" />
+            <input placeholder="Add dates" className="px-4 py-3 rounded-lg border" />
+            <button className="px-4 py-3 rounded-lg bg-rose-500 text-white">Search — Hassan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+);
+
+const ListingCard: React.FC<{ i: number }> = ({ i }) => {
+  const images = [
+    "https://images.unsplash.com/photo-1505691723518-36a5ac3be353?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=800&q=80"
+  ];
+  return (
+    <article className="bg-white rounded-2xl overflow-hidden shadow hover:shadow-md transition">
+      <img src={images[i % images.length]} alt={`Listing ${i + 1}`} className="h-48 w-full object-cover" />
+      <div className="p-4">
+        <div className="flex items-center justify-between">
+          <div className="text-sm text-slate-500">Entire place • City</div>
+          <div className="text-sm font-semibold">⭐ 4.{(i % 5) + 1}</div>
+        </div>
+        <h3 className="mt-2 font-semibold">Cozy place {i + 1} — Hassan</h3>
+        <div className="mt-2 text-sm text-slate-600">From ${(80 + i * 10)}</div>
+      </div>
+    </article>
+  );
+};
+
+const ListingsGrid: React.FC = () => (
+  <section className="max-w-7xl mx-auto px-6 py-12">
+    <h2 className="text-2xl font-bold">Popular near you</h2>
+    <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      {Array.from({ length: 8 }).map((_, i) => (
+        <ListingCard key={i} i={i} />
+      ))}
+    </div>
+  </section>
+);
+
+const Footer: React.FC = () => (
+  <footer className="bg-slate-50 border-t">
+    <div className="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row items-start justify-between gap-6">
+      <div>
+        <div className="font-bold">Hassan — Demo</div>
+        <div className="text-sm text-slate-600 mt-2">With default images powered by Unsplash.</div>
+      </div>
+      <div className="text-sm text-slate-600">© {new Date().getFullYear()} Hassan</div>
+    </div>
+  </footer>
+);
+
+export default function Page() {
+  const config = SITE_CONFIG;
+  return (
+    <div className="min-h-screen bg-white text-slate-900">
+      <Header config={config} />
+      <SearchHero config={config} />
+      <ListingsGrid />
+      <Footer />
     </div>
   );
 }
